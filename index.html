@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>전파통신공학 9주차 | 전리층과 해상통신 23문항</title>
+<style>
+*{box-sizing:border-box}
+:root{font-family:system-ui,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;color:#162e46;background:#f2f6f9;--teal:#007869;--red:#b43225;--line:#dbe5ec;--muted:#536a7c}
+body,h1,h2,h3,p{margin:0}body{word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
+.wrap{width:min(820px,94%);margin:auto}
+header{background:#102f48;color:#fff;overflow:hidden}
+header .wrap{position:relative;padding:32px 0 30px}
+.eyebrow{color:#84e6d4;font-size:14px;font-weight:700;letter-spacing:.05em}
+h1{font-size:clamp(25px,4.8vw,36px);margin:6px 0 9px;letter-spacing:-.045em}
+header p{font-size:15px;color:#d4e5f0}
+svg{position:absolute;right:0;top:50%;transform:translateY(-50%);width:29%;max-width:220px}
+button,summary{cursor:pointer;color:inherit;font:inherit;letter-spacing:inherit;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button{border:0;background:none;padding:0}
+:focus-visible{outline:3px solid #228ac2;outline-offset:3px}
+[hidden]{display:none!important}
+#bar{position:sticky;top:0;z-index:3;background:white;border-bottom:1px solid var(--line);box-shadow:0 3px 10px #12374706}
+.flex,.meta,.score,nav{display:flex;align-items:center;gap:14px}
+.flex{justify-content:space-between}
+.score{font-size:14px;font-variant-numeric:tabular-nums;padding:13px 0 11px}
+.score b{font-size:16px}
+.good{color:var(--teal)}.bad,em{color:var(--red)}em,i{font-style:normal}
+.reset{font-size:13px;color:var(--muted);padding:9px 2px;text-decoration:underline;text-underline-offset:3px}
+.track{background:#e6edf1;height:5px;display:flex;overflow:hidden;border-radius:8px}
+.track span{background:#079683}.track span+span{background:#da6350}
+#bar .wrap{padding-bottom:12px}
+nav{gap:8px;flex-wrap:wrap;padding:20px 0 13px}
+nav button,#again,.bottom,dialog button{background:white;border:1px solid #cad9e3;padding:10px 14px;border-radius:10px;font-size:14px;font-weight:650}
+nav [aria-pressed=true],#again,dialog .primary{background:#124c62;color:#fff;border-color:#124c62}
+nav button:disabled{color:#718394;background:#e9eff3;cursor:default}
+.tools{color:var(--muted);font-size:14px;gap:8px;flex-wrap:wrap}
+.tools button{font-weight:650;color:#165873;padding:6px 0}
+h2{font-size:20px;line-height:1.48;letter-spacing:-.04em;display:flex;align-items:center;gap:12px;margin:26px 0 14px}
+h2 small{font-size:13px;background:#d9eeed;color:#00655f;white-space:nowrap;border-radius:6px;padding:5px 9px;letter-spacing:.04em}
+article{border-radius:17px;border:1px solid var(--line);background:white;padding:23px 26px;margin-bottom:18px;box-shadow:0 3px 6px #092f4604;scroll-margin-top:92px}
+.meta{font-size:13px;color:var(--muted);gap:10px}
+.meta b{font-size:15px;color:#006c69}
+.meta i{margin-left:auto;font-weight:700}
+h3{margin:13px 0 17px;font-size:19px;line-height:1.62;letter-spacing:-.03em}
+.hint{display:block;font-weight:450;color:var(--muted);font-size:15px;margin-top:5px}
+.choices{display:grid;gap:8px}
+.choice{display:flex;align-items:center;gap:12px;border:1px solid #d8e2ea;border-radius:10px;min-height:50px;text-align:left;padding:10px 14px;line-height:1.5;font-size:16px;background:#fcfdff}
+.choice span:first-child{background:#edf2f6;border-radius:50%;flex:0 0 27px;line-height:27px;text-align:center;font-size:14px;font-weight:650;color:#486076}
+.choice:disabled{opacity:1;cursor:default;-webkit-text-fill-color:currentColor}
+@media(hover:hover){.choice:enabled:hover,nav button:enabled:not([aria-pressed=true]):hover,.bottom:hover{border-color:#258580;background:#f1faf9}}
+.choice.correct{background:#edfaf5;color:#056553;border-color:#58b79e;font-weight:650}
+.choice.incorrect{background:#fff3ef;color:#a72d21;border-color:#e89484}
+.correct span:first-child{background:var(--teal);color:white}.incorrect span:first-child{background:var(--red);color:white}
+.choice:is(.correct,.incorrect):after{content:'정답';font-size:13px;font-weight:700;margin-left:auto;white-space:nowrap}
+.choice.incorrect:after{content:'내 답'}
+details{margin-top:14px}
+summary{font-size:14px;font-weight:650;color:#315674;padding:6px 0}
+.explain{border-radius:10px;background:#eff7f7;padding:15px 17px;margin-top:8px;font-size:15px;line-height:1.75}
+.explain strong{color:#006c61}
+.explain p{margin-top:4px}
+.retry{margin-top:12px;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:4px;color:#225578}
+footer{padding:12px 0 48px;font-size:13px;line-height:1.8;color:var(--muted)}
+footer a{color:#245e77;margin-right:12px;display:inline-block}
+footer .flex{margin-bottom:22px;flex-wrap:wrap}
+dialog{border:none;border-radius:16px;padding:24px;width:min(92%,350px);color:inherit}
+dialog::backdrop{background:#12283a88}dialog p{margin:9px 0 20px;font-size:15px}dialog form{display:flex;gap:10px;justify-content:flex-end}
+@media(max-width:650px){
+.wrap{width:calc(100% - 28px)}header .wrap{padding:23px 0}svg{width:20%;top:37%;right:-1%}
+header p{font-size:13px}.eyebrow{font-size:12px}h1{font-size:clamp(22px,6.6vw,29px)}
+nav{display:grid;grid-template-columns:repeat(4,auto);gap:5px;padding:16px 0 10px}
+nav button{padding:10px 3px;font-size:13px}.score{font-size:13px;gap:10px}.score b{font-size:14px}
+.tools{font-size:13px}h2{font-size:17px;gap:8px;margin:20px 0 12px}h2 small{font-size:11px;padding:4px 6px}
+article{padding:17px 15px;border-radius:14px;margin-bottom:14px}
+h3{font-size:17px;margin:10px 0 15px}.hint{font-size:14px}.choice{padding:10px;gap:9px;font-size:15px}
+.meta{font-size:12px}.meta b{font-size:14px}.explain{padding:13px;font-size:14px}
+}
+@media(max-width:365px){svg{display:none}.score{gap:7px}.flex{gap:5px}nav button{font-size:12px}.reset{font-size:12px}}
+@media print{
+header,body{color:black;background:white}header p,.eyebrow{color:#234}nav,#bar,svg,.tools,footer .flex,.retry,summary{display:none}
+.wrap{width:100%}article{break-inside:avoid;box-shadow:none;padding:12px;margin-bottom:10px}h2{break-after:avoid}
+.choice{min-height:0;padding:3px 10px;font-size:13px}.choices{gap:4px}h3{font-size:15px;margin:5px 0 9px}
+.explain{font-size:13px;padding:6px 12px}details{margin-top:6px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="eyebrow">전파통신공학　/　9주차</div>
+<h1>전리층과 해상통신</h1>
+<p>객관식 23문항 · 보기를 고르면 바로 해설이 열립니다.</p>
+<svg viewBox="0 0 220 120" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+<g stroke="#54829b"><path d="M5 100Q16 93 27 100T49 100T71 100T93 100T115 100T137 100T159 100T181 100T203 100M26 110Q37 103 48 110T70 110T92 110T114 110T136 110T158 110T180 110"/></g>
+<g stroke="#9ce8df"><path d="M32 95L44 44 56 95M39 66L53 83H35L49 66ZM44 44V33M34 23Q24 33 34 43M54 23Q64 33 54 43M27 16Q10 33 27 50M61 16Q78 33 61 50"/><circle cx="44" cy="33" r="3" fill="#9ce8df"/></g>
+<path stroke="#79d4c7" stroke-dasharray="4 6" d="M75 32Q136 -4 177 57"/>
+<g stroke="#d9f0fa"><path d="M128 82H210L195 96H139ZM140 82V68H158V82M145 68V61H155V68M164 82V72H181V82M181 72H196V82M177 72V61"/><path stroke="#9ce8df" d="M170 55Q177 48 184 55M165 49Q177 37 189 49"/></g></svg>
+</div></header>
+<div id="bar" hidden><div class="wrap">
+<div class="flex"><div class="score" aria-live="polite"><span>풀이 <b id="done">0</b> / 23</span><span class="good">정답 <b id="right">0</b></span><span class="bad">오답 <b id="wrong">0</b></span></div><button class="reset" id="reset">전체 초기화</button></div>
+<div class="track"><span id="yes"></span><span id="no"></span></div>
+</div></div>
+<main class="wrap">
+<noscript>자동 채점은 자바스크립트가 켜진 브라우저에서 작동합니다. 아래에서 각 문항의 정답과 해설을 직접 열어 볼 수 있습니다.</noscript>
+<nav hidden aria-label="문제 범위"><button aria-pressed="true">전체 23</button><button aria-pressed="false">전리층 12</button><button aria-pressed="false">방해 현상 11</button><button aria-pressed="false">오답 0</button></nav>
+<div class="flex tools" hidden><span id="info">원문 순서 · 단원별 번호 병기</span><button id="reveal">해설 모두 열기</button></div>
+<section id="part0" class="part"><h2><small>09 · 02</small>전리층 전파 및 전파 방법</h2>
+<article data-id="0" data-answer="2"><div class="meta"><b>문제 01</b><span>원문 1번 · 2쪽</span><i></i></div><h3 id="q0">다음 중 옳은 관계식은?<span class="hint">(단, LUF : 최저사용 주파수, MUF : 최고사용 주파수, FOT : 최적사용 주파수)</span></h3><div class="choices" role="group" aria-labelledby="q0">
+<button class="choice"><span>가</span><span>LUF &gt; MUF &gt; FOT</span></button>
+<button class="choice"><span>나</span><span>LUF &gt; FOT &gt; MUF</span></button>
+<button class="choice"><span>다</span><span>MUF &gt; FOT &gt; LUF</span></button>
+<button class="choice"><span>라</span><span>FOT &gt; LUF &gt; MUF</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 다. MUF &gt; FOT &gt; LUF</strong><p>통신이 가능한 주파수의 하한이 LUF, 상한이 MUF다. 안정적인 통신을 위해 고르는 FOT는 두 값 사이에 있다.</p></div></details></article>
+<article data-id="1" data-answer="3"><div class="meta"><b>문제 02</b><span>원문 2번 · 3쪽</span><i></i></div><h3 id="q1">다음 중 전리층이 발생되는 주 원인은?</h3><div class="choices" role="group" aria-labelledby="q1">
+<button class="choice"><span>가</span><span>전자파</span></button>
+<button class="choice"><span>나</span><span>우뢰</span></button>
+<button class="choice"><span>다</span><span>적외선</span></button>
+<button class="choice"><span>라</span><span>자외선</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 라. 자외선</strong><p>태양에서 오는 극자외선이 대기 중의 기체에서 전자를 떼어 낸다. 이렇게 생긴 자유전자와 이온이 전리층을 이룬다.</p></div></details></article>
+<article data-id="2" data-answer="3"><div class="meta"><b>문제 03</b><span>원문 3번 · 4쪽</span><i></i></div><h3 id="q2">극초단파 통신에서는 다음 중 어느 방식을 주로 이용하는가?</h3><div class="choices" role="group" aria-labelledby="q2">
+<button class="choice"><span>가</span><span>전리층 반사파</span></button>
+<button class="choice"><span>나</span><span>대지 표면파</span></button>
+<button class="choice"><span>다</span><span>공간파</span></button>
+<button class="choice"><span>라</span><span>직접파</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 라. 직접파</strong><p>극초단파(UHF)는 직진성이 강해 송수신 안테나가 서로 보이는 범위에서 주로 직접파를 이용한다. 공간파는 직접파와 대지반사파를 함께 가리키기도 하므로 여기서는 구체적인 경로인 직접파를 고른다.</p></div></details></article>
+<article data-id="3" data-answer="3"><div class="meta"><b>문제 04</b><span>원문 4번 · 5쪽</span><i></i></div><h3 id="q3">단파통신의 특징이 <em>아닌</em> 것은?</h3><div class="choices" role="group" aria-labelledby="q3">
+<button class="choice"><span>가</span><span>지향성통신이 가능하다.</span></button>
+<button class="choice"><span>나</span><span>불감지대가 생긴다.</span></button>
+<button class="choice"><span>다</span><span>적은 전력으로 원거리통신이 가능하다.</span></button>
+<button class="choice"><span>라</span><span>전리층 전자밀도와 통신거리와는 관계가 없다.</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 라. 전리층 전자밀도와 통신거리와는 관계가 없다.</strong><p>전자밀도가 바뀌면 전리층에서 전파가 휘어지는 정도가 달라진다. 따라서 같은 주파수라도 지상에 다시 도달하는 거리가 달라질 수 있다.</p></div></details></article>
+<article data-id="4" data-answer="0"><div class="meta"><b>문제 05</b><span>원문 5번 · 6쪽</span><i></i></div><h3 id="q4">전파의 도약거리와 가장 관계가 깊은 것은?</h3><div class="choices" role="group" aria-labelledby="q4">
+<button class="choice"><span>가</span><span>사용주파수</span></button>
+<button class="choice"><span>나</span><span>전파의 형식</span></button>
+<button class="choice"><span>다</span><span>변조도</span></button>
+<button class="choice"><span>라</span><span>출력</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 가. 사용주파수</strong><p>도약거리는 전리층을 거쳐 전파가 처음 지상에 돌아오는 지점까지의 최단 거리다. 같은 전리층 조건에서 주파수가 높아질수록 일반적으로 도약거리가 길어진다.</p></div></details></article>
+<article data-id="5" data-answer="3"><div class="meta"><b>문제 06</b><span>원문 6번 · 7쪽</span><i></i></div><h3 id="q5">단파통신에서 주간에 사용하던 주파수로 야간에 통신이 되지 않으면 어떻게 해야 옳은가?</h3><div class="choices" role="group" aria-labelledby="q5">
+<button class="choice"><span>가</span><span>스켈치 회로를 작동시킨다.</span></button>
+<button class="choice"><span>나</span><span>주파수를 높여 본다.</span></button>
+<button class="choice"><span>다</span><span>AGC를 켜 본다.</span></button>
+<button class="choice"><span>라</span><span>주파수를 낮추어 본다.</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 라. 주파수를 낮추어 본다.</strong><p>밤에는 전리층의 전자밀도가 줄어 최고사용주파수(MUF)가 낮아진다. 낮에 쓰던 주파수가 이 상한을 넘었다면 더 낮은 주파수로 바꿔 본다.</p></div></details></article>
+<article data-id="6" data-answer="0"><div class="meta"><b>문제 07</b><span>원문 7번 · 8쪽</span><i></i></div><h3 id="q6">전파를 수직으로 보낼 때 전리층을 통과하는 주파수 중 가장 낮은 주파수를 무엇이라고 하는가?</h3><div class="choices" role="group" aria-labelledby="q6">
+<button class="choice"><span>가</span><span>임계주파수</span></button>
+<button class="choice"><span>나</span><span>최적주파수(FOT)</span></button>
+<button class="choice"><span>다</span><span>최고사용주파수(MUF)</span></button>
+<button class="choice"><span>라</span><span>최저사용주파수(LUF)</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 가. 임계주파수</strong><p>임계주파수는 수직으로 쏜 전파가 해당 전리층에서 돌아올 수 있는 최고 주파수다. 이 경계를 넘으면 전파는 그 층을 통과한다.</p></div></details></article>
+<article data-id="7" data-answer="0"><div class="meta"><b>문제 08</b><span>원문 8번 · 9쪽</span><i></i></div><h3 id="q7">다음의 공중파 중 공전의 영향을 크게 받는 전파는?</h3><div class="choices" role="group" aria-labelledby="q7">
+<button class="choice"><span>가</span><span>LF</span></button>
+<button class="choice"><span>나</span><span>HF</span></button>
+<button class="choice"><span>다</span><span>VHF</span></button>
+<button class="choice"><span>라</span><span>SHF</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 가. LF</strong><p>공전은 번개 같은 대기 중 방전이 만드는 전파 잡음이다. 일반적으로 낮은 주파수에서 더 강하므로 보기 중 주파수가 가장 낮은 장파(LF)가 영향을 크게 받는다.</p></div></details></article>
+<article data-id="8" data-answer="2"><div class="meta"><b>문제 09</b><span>원문 9번 · 10쪽</span><i></i></div><h3 id="q8">전파상태가 전리층의 상태에 의해서 좌우되며 전리층의 높이나 전자밀도의 변화 등에 의하여 도착거리나 감쇠의 정도가 변화하는 전파방식은?</h3><div class="choices" role="group" aria-labelledby="q8">
+<button class="choice"><span>가</span><span>장파의 전파</span></button>
+<button class="choice"><span>나</span><span>중파의 전파</span></button>
+<button class="choice"><span>다</span><span>단파의 전파</span></button>
+<button class="choice"><span>라</span><span>극초단파의 전파</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 다. 단파의 전파</strong><p>단파(HF)는 전리층에서 굴절되어 먼 곳까지 전파된다. 전리층 높이와 전자밀도가 달라지면 도달 거리와 수신 세기도 달라진다.</p></div></details></article>
+<article data-id="9" data-answer="1"><div class="meta"><b>문제 10</b><span>원문 10번 · 11쪽</span><i></i></div><h3 id="q9">전리층이 존재하는 범위는?</h3><div class="choices" role="group" aria-labelledby="q9">
+<button class="choice"><span>가</span><span>50∼100㎞</span></button>
+<button class="choice"><span>나</span><span>50∼400㎞</span></button>
+<button class="choice"><span>다</span><span>400∼1000㎞</span></button>
+<button class="choice"><span>라</span><span>1000∼1200㎞</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 나. 50∼400㎞</strong><p>보기 중 D층부터 F층의 주요 영역까지 포함하는 범위는 50~400 km다. 실제 전리층은 400 km 위로도 이어지므로 이 수치는 문제 풀이용 근삿값이다.</p></div></details></article>
+<article data-id="10" data-answer="3"><div class="meta"><b>문제 11</b><span>원문 11번 · 12쪽</span><i></i></div><h3 id="q10">중파대의 전파를 반사시키며, 전자밀도가 D층보다 크고 지상 약 100[㎞] 상공에 존재하는 전리층은 무엇인가?</h3><div class="choices" role="group" aria-labelledby="q10">
+<button class="choice"><span>가</span><span>스포래딕 E층</span></button>
+<button class="choice"><span>나</span><span>F1층</span></button>
+<button class="choice"><span>다</span><span>F2층</span></button>
+<button class="choice"><span>라</span><span>E층</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 라. E층</strong><p>약 100 km 상공에서 중파를 지상으로 되돌리는 층은 E층이다. 스포래딕 E층(Es층)은 E층 부근에 일시적으로 나타나는 고밀도 전리층이다.</p></div></details></article>
+<article data-id="11" data-answer="2"><div class="meta"><b>문제 12</b><span>원문 12번 · 13쪽</span><i></i></div><h3 id="q11">단파통신에 유효하게 이용되며 초단파 이상을 통과하는 층은?</h3><div class="choices" role="group" aria-labelledby="q11">
+<button class="choice"><span>가</span><span>D층</span></button>
+<button class="choice"><span>나</span><span>Es층</span></button>
+<button class="choice"><span>다</span><span>F층</span></button>
+<button class="choice"><span>라</span><span>E층</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 다. F층</strong><p>F층은 단파를 지상으로 되돌려 장거리 통신을 가능하게 한다. 보통 초단파(VHF) 이상의 전파는 이 층을 통과한다.</p></div></details></article>
+</section>
+<section id="part1" class="part"><h2><small>09 · 05</small>해상통신에 방해를 주는 여러 현상</h2>
+<article data-id="12" data-answer="0"><div class="meta"><b>문제 13</b><span>원문 1번 · 2쪽</span><i></i></div><h3 id="q12">페이딩에 대한 설명 중 <em>틀린</em> 것은?</h3><div class="choices" role="group" aria-labelledby="q12">
+<button class="choice"><span>가</span><span>야간보다도 주간에 많이 나타난다.</span></button>
+<button class="choice"><span>나</span><span>공간파와 지표파의 간섭에 의해서 생긴다.</span></button>
+<button class="choice"><span>다</span><span>수신음이 높아졌다 낮아졌다 한다.</span></button>
+<button class="choice"><span>라</span><span>단파통신에 많이 나타난다.</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 가. 야간보다도 주간에 많이 나타난다.</strong><p>중파 방송의 경우 밤에는 D층의 흡수가 약해져 전리층에서 돌아온 전파와 지표파가 함께 수신되기 쉽다. 두 파가 간섭해 수신음이 커졌다 작아지므로 주간에 더 많다는 설명이 틀리다.</p></div></details></article>
+<article data-id="13" data-answer="2"><div class="meta"><b>문제 14</b><span>원문 2번 · 3쪽</span><i></i></div><h3 id="q13">델린져 현상과 자기람의 영향을 많이 받는 전파는?</h3><div class="choices" role="group" aria-labelledby="q13">
+<button class="choice"><span>가</span><span>장파</span></button>
+<button class="choice"><span>나</span><span>중파</span></button>
+<button class="choice"><span>다</span><span>단파</span></button>
+<button class="choice"><span>라</span><span>초단파</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 다. 단파</strong><p>델린저 현상은 단파의 흡수를 급격히 늘리고, 자기람(자기폭풍)은 전리층의 전자밀도를 변화시킨다. 두 현상 모두 전리층을 이용하는 단파 통신에 큰 영향을 준다.</p></div></details></article>
+<article data-id="14" data-answer="3"><div class="meta"><b>문제 15</b><span>원문 3번 · 4쪽</span><i></i></div><h3 id="q14">태양 폭발에 수반하여 방출되는 다량의 자외선에 의해 단파대 전자파의 전기장 강도가 저하되어 수신이 갑자기 불능 상태가 되는 현상은?</h3><div class="choices" role="group" aria-labelledby="q14">
+<button class="choice"><span>가</span><span>자기폭풍</span></button>
+<button class="choice"><span>나</span><span>에코 현상</span></button>
+<button class="choice"><span>다</span><span>페이딩 현상</span></button>
+<button class="choice"><span>라</span><span>델린저 현상</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 라. 델린저 현상</strong><p>태양 폭발 직후 낮 쪽에서 단파 수신이 갑자기 끊기는 것이 델린저 현상이다. 지문은 자외선을 언급하지만, D층의 전리와 단파 흡수를 급격히 늘리는 주된 원인은 강한 X선이다.</p></div></details></article>
+<article data-id="15" data-answer="0"><div class="meta"><b>문제 16</b><span>원문 4번 · 5쪽</span><i></i></div><h3 id="q15">동일 전파를 수백 미터 떨어진 여러 장소에서 수신안테나로 받아서 그 합성으로 수신하는 방법은?</h3><div class="choices" role="group" aria-labelledby="q15">
+<button class="choice"><span>가</span><span>공간 다이버시티 수신방식</span></button>
+<button class="choice"><span>나</span><span>주파수 다이버시티 수신방식</span></button>
+<button class="choice"><span>다</span><span>AGC (자동이득제어)</span></button>
+<button class="choice"><span>라</span><span>편파성 다이버시티 수신방식</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 가. 공간 다이버시티 수신방식</strong><p>핵심은 수신 안테나를 서로 다른 장소에 둔다는 점이다. 한 곳에서 신호가 약해져도 다른 곳에서 받은 신호로 보완할 수 있다.</p></div></details></article>
+<article data-id="16" data-answer="1"><div class="meta"><b>문제 17</b><span>원문 5번 · 6쪽</span><i></i></div><h3 id="q16">선택성 페이딩 발생시 경감시키는 수신방식으로 적합한 것은?</h3><div class="choices" role="group" aria-labelledby="q16">
+<button class="choice"><span>가</span><span>공간 다이버시티</span></button>
+<button class="choice"><span>나</span><span>주파수 다이버시티</span></button>
+<button class="choice"><span>다</span><span>편파성 다이버시티</span></button>
+<button class="choice"><span>라</span><span>복사 다이버시티</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 나. 주파수 다이버시티</strong><p>선택성 페이딩은 주파수에 따라 신호가 약해지는 정도가 다르다. 같은 정보를 충분히 떨어진 여러 주파수로 보내면 한 주파수의 신호가 약해져도 다른 신호를 이용할 수 있다.</p></div></details></article>
+<article data-id="17" data-answer="0"><div class="meta"><b>문제 18</b><span>원문 6번 · 7쪽</span><i></i></div><h3 id="q17">전리층에서 전파가 반사될 때에 지구자계의 영향으로 타원편파가 되며 전파의 세기가 일정해도 편파면이 시간적으로 회전하기 때문에 수신공중선에 유기되는 기전력이 변하여 발생되는 fading은?</h3><div class="choices" role="group" aria-labelledby="q17">
+<button class="choice"><span>가</span><span>편파성 fading</span></button>
+<button class="choice"><span>나</span><span>K형 fading</span></button>
+<button class="choice"><span>다</span><span>선택성 fading</span></button>
+<button class="choice"><span>라</span><span>도약성 fading</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 가. 편파성 fading</strong><p>전파 자체의 세기가 같아도 편파면이 회전하면 수신 안테나 방향과 일치하는 전기장 성분이 달라진다. 이 때문에 안테나에 생기는 전압이 변한다.</p></div></details></article>
+<article data-id="18" data-answer="3"><div class="meta"><b>문제 19</b><span>원문 7번 · 8쪽</span><i></i></div><h3 id="q18">송신 안테나에 수직안테나와 수평안테나를 사용하여 페이딩을 줄이는 방법은?</h3><div class="choices" role="group" aria-labelledby="q18">
+<button class="choice"><span>가</span><span>공간 다이버시티</span></button>
+<button class="choice"><span>나</span><span>주파수 다이버시티</span></button>
+<button class="choice"><span>다</span><span>복사 다이버시티</span></button>
+<button class="choice"><span>라</span><span>편파 다이버시티</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 라. 편파 다이버시티</strong><p>수직 안테나와 수평 안테나는 서로 다른 편파를 이용한다. 한 편파의 신호가 약해질 때 다른 편파의 신호로 보완하는 방식이 편파 다이버시티다.</p></div></details></article>
+<article data-id="19" data-answer="1"><div class="meta"><b>문제 20</b><span>원문 8번 · 9쪽</span><i></i></div><h3 id="q19">단파대 전파의 편파면이 수신안테나에 대하여 변하기 때문에 생기는 페이딩은?</h3><div class="choices" role="group" aria-labelledby="q19">
+<button class="choice"><span>가</span><span>간섭성</span></button>
+<button class="choice"><span>나</span><span>편파성</span></button>
+<button class="choice"><span>다</span><span>흡수성</span></button>
+<button class="choice"><span>라</span><span>K형</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 나. 편파성</strong><p>수신 안테나와 전파의 편파 방향이 어긋날수록 수신 신호가 약해진다. 문제에서 편파면의 변화가 원인이므로 편파성 페이딩이다.</p></div></details></article>
+<article data-id="20" data-answer="2"><div class="meta"><b>문제 21</b><span>원문 9번 · 10쪽</span><i></i></div><h3 id="q20">페이딩(fading)의 방지책으로 <em>틀린</em> 것은?</h3><div class="choices" role="group" aria-labelledby="q20">
+<button class="choice"><span>가</span><span>AVC</span></button>
+<button class="choice"><span>나</span><span>AGC</span></button>
+<button class="choice"><span>다</span><span>AFC</span></button>
+<button class="choice"><span>라</span><span>다이버시티 수신방식</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 다. AFC</strong><p>AFC는 수신 주파수의 어긋남을 자동으로 보정한다. 수신 세기 변화의 영향을 줄이는 데는 음량을 조절하는 AVC, 이득을 조절하는 AGC, 여러 신호를 활용하는 다이버시티가 쓰인다.</p></div></details></article>
+<article data-id="21" data-answer="0"><div class="meta"><b>문제 22</b><span>원문 10번 · 11쪽</span><i></i></div><h3 id="q21">송신안테나로부터 방사된 전파가 다른 경로를 통하여 수신안테나에 도달하기 때문에 이 경로에 따라 위상차가 발생되어 수신 전계강도가 변화한다. 이러한 페이딩을 무엇이라 하는가?</h3><div class="choices" role="group" aria-labelledby="q21">
+<button class="choice"><span>가</span><span>간섭성 페이딩</span></button>
+<button class="choice"><span>나</span><span>편파성 페이딩</span></button>
+<button class="choice"><span>다</span><span>도약성 페이딩</span></button>
+<button class="choice"><span>라</span><span>흡수성 페이딩</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 가. 간섭성 페이딩</strong><p>여러 경로로 온 전파는 이동 거리가 달라 위상차가 생긴다. 위상이 비슷하면 서로 강해지고 반대이면 약해지므로 수신 전계 강도가 변한다.</p></div></details></article>
+<article data-id="22" data-answer="0"><div class="meta"><b>문제 23</b><span>원문 11번 · 12쪽</span><i></i></div><h3 id="q22">전자파 사이의 간섭 또는 전자파 통로 상태의 변동 등에 의해서 수신 전기장의 세기가 시간적으로 변동하는 현상은?</h3><div class="choices" role="group" aria-labelledby="q22">
+<button class="choice"><span>가</span><span>페이딩</span></button>
+<button class="choice"><span>나</span><span>자기폭풍</span></button>
+<button class="choice"><span>다</span><span>에코현상</span></button>
+<button class="choice"><span>라</span><span>델린저현상</span></button>
+</div><details><summary>정답과 해설 보기</summary><div class="explain"><strong>정답 가. 페이딩</strong><p>페이딩은 수신 전기장의 세기가 시간에 따라 달라지는 현상이다. 같은 방송을 듣는 중에 수신음이 반복해서 커졌다 작아지는 것이 한 예다.</p></div></details></article>
+</section>
+</main>
+<footer class="wrap">
+<div class="flex"><button class="bottom" id="top" hidden>맨 위로 ↑</button><button id="again" hidden>오답만 다시 풀기</button></div>
+<p>첨부된 9주차 자료 02와 05의 문제와 보기를 순서대로 실었습니다. 원본에 정답표가 없어 정답과 해설은 학습용으로 작성했습니다. 해설만 펼치면 점수에 반영되지 않습니다.</p>
+<details><summary>해설 참고 자료</summary>
+<a href="https://spaceweather.kasa.go.kr/arcademy.do?popup=Arcademy_tab1">우주환경센터 · 전리층의 범위</a>
+<a href="https://www.sws.bom.gov.au/Category/Educational/Other%20Topics/Radio%20Communication/Intro_HF_Radio.pdf">호주 기상청 · 단파 통신</a>
+<a href="https://www.swpc.noaa.gov/sites/default/files/images/u63/01.%20MacAlester_Space%20Weather%20Effects%20on%20Communications%20Systems.pdf#page=7">NOAA · 태양 폭발과 통신 장애</a>
+<a href="https://www.comcbt.com/xe/webhaesul/10202179?page=30">전파전자통신기사 · 극초단파 전파 방식(55번)</a>
+<a href="https://kocw-n.xcache.kinxcdn.com/data/document/2025/anyang/kwonwonhyun0122/10.pdf#page=11">KOCW · 페이딩과 다이버시티</a>
+</details>
+</footer>
+<dialog><strong>전체 풀이 기록을 지울까요?</strong><p>23문항의 선택과 채점 결과가 지워집니다.</p><form method="dialog"><button value="cancel">취소</button><button class="primary" value="ok">초기화</button></form></dialog>
+<script>
+'use strict';
+const $=s=>document.querySelector(s),all=s=>Array.from(document.querySelectorAll(s));
+const cards=all('article'),tabs=all('nav button'),parts=all('.part'),key='wk09-maritime-radio-v1';
+const correct=cards.map(c=>Number(c.dataset.answer));
+let answers=Array(23).fill(null),mode=0,review=[];
+try{const old=JSON.parse(localStorage.getItem(key));if(Array.isArray(old)&&old.length===23&&old.every(v=>[null,0,1,2,3].includes(v))) answers=old}catch(e){}
+const wrongIDs=()=>answers.flatMap((v,i)=>v!==null&&v!==correct[i]?[i]:[]);
+function grade(i){
+ const c=cards[i],picked=answers[i],answered=picked!==null,ok=picked===correct[i],tag=c.querySelector('i');
+ tag.className=answered?(ok?'good':'bad'):'';
+ tag.textContent=answered?(ok?'정답':'오답'):'';
+ c.querySelectorAll('.choice').forEach((b,j)=>{
+ b.disabled=answered;
+ b.classList.toggle('correct',answered&&j===correct[i]);
+ b.classList.toggle('incorrect',answered&&!ok&&j===picked);
+ b.setAttribute('aria-pressed',String(j===picked));
+ });
+ c.querySelector('.retry').hidden=!answered;
+ c.querySelector('details').open=answered;
+}
+function label(){
+ $('#reveal').textContent=cards.every(c=>c.hidden||c.querySelector('details').open)?'해설 모두 닫기':'해설 모두 열기';
+}
+function stats(){
+ const n=answers.filter(x=>x!==null).length,w=wrongIDs().length;
+ $('#done').textContent=n;$('#right').textContent=n-w;$('#wrong').textContent=w;
+ $('#yes').style.width=(n-w)/23*100+'%';$('#no').style.width=w/23*100+'%';
+ tabs[3].textContent='오답 '+w;tabs[3].disabled=!w&&mode!==3;
+ $('#again').hidden=!w;
+ $('#info').textContent=mode===3?'오답 복습 · '+review.length+'문항':n===23?'풀이 완료 · 정답률 '+Math.round((n-w)/23*100)+'%':'원문 순서 · 단원별 번호 병기';
+ try{localStorage.setItem(key,JSON.stringify(answers))}catch(e){}
+ label();
+}
+function filter(m){
+ mode=m;
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===m)));
+ cards.forEach((c,i)=>{c.hidden=m===1?i>=12:m===2?i<12:m===3?!review.includes(i):false});
+ parts.forEach(p=>p.hidden=!p.querySelector('article:not([hidden])'));
+ stats();
+}
+function retryWrong(){
+ const ids=wrongIDs();if(!ids.length)return;
+ review=ids;
+ ids.forEach(i=>{answers[i]=null;grade(i)});
+ filter(3);window.scrollTo(0,0);
+}
+cards.forEach((c,i)=>{
+ const retry=document.createElement('button');retry.className='retry';retry.textContent='이 문제 다시 풀기';
+ retry.onclick=()=>{answers[i]=null;grade(i);stats();c.scrollIntoView({block:'start'})};c.append(retry);
+ c.querySelectorAll('.choice').forEach((b,j)=>b.onclick=()=>{
+ if(answers[i]!==null)return;
+ answers[i]=j;grade(i);stats();
+ const box=c.querySelector('details').getBoundingClientRect();
+ if(box.bottom>innerHeight)window.scrollBy(0,Math.min(box.bottom-innerHeight+20,Math.max(0,box.top-85)));
+ });
+ const detail=c.querySelector('details');
+ detail.ontoggle=()=>{detail.querySelector('summary').textContent=detail.open?'해설 접기':'정답과 해설 보기';label()};
+ grade(i);
+});
+tabs.forEach((b,i)=>b.onclick=()=>{if(i===3&&wrongIDs().length)review=wrongIDs();filter(i)});
+$('#again').onclick=retryWrong;
+$('#reveal').onclick=()=>{
+ const shown=cards.filter(c=>!c.hidden).map(c=>c.querySelector('details'));
+ const open=!shown.every(d=>d.open);shown.forEach(d=>d.open=open);label();
+};
+$('#top').onclick=()=>window.scrollTo(0,0);
+const dialog=$('dialog');
+$('#reset').onclick=()=>{dialog.returnValue='';dialog.showModal()};
+dialog.onclose=()=>{if(dialog.returnValue==='ok'){answers.fill(null);review=[];cards.forEach((_,i)=>grade(i));filter(0);window.scrollTo(0,0)}};
+all('#bar,nav,.tools,#top').forEach(e=>e.hidden=false);filter(0);
+</script>
+</body></html>
